@@ -1,7 +1,7 @@
 {
   "name": "voice-pebble",
   "author": "PiSCES",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "keywords": [
     "pebble-app"
@@ -56,7 +56,14 @@
       "THUMB_H": 43
     },
     "resources": {
-      "media": []
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "IMAGE_MENU_ICON",
+          "file": "images/menu_icon.png",
+          "menuIcon": true
+        }
+      ]
     },
     "companionApp": {
       "android": {

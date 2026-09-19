@@ -1,12 +1,14 @@
-# BUILD-NOTES — Voice for Pebble 0.1.0
+# BUILD-NOTES — Voice for Pebble 0.1.1
 
 What was verified, how, and against what; what was not; and the decisions that shaped it.
 
 ## Verified
 
-Every row under *Build, emulator and tests* was executed on this release's source, from a
-clean extraction: the emulator suite on this exact tree; the build, unit tests and mutation
-runs on a tree identical to it except for the emulator suite's fixture text. The rows under *On hardware* ran on a pre-release build whose
+Rows marked **0.1.1** were run on this release's source, from a clean extraction of its tree.
+The other rows under *Build, emulator and tests* were run the same way on 0.1.0: the emulator
+suite on its exact tree, and the build, unit tests and mutation runs on a tree identical except
+for the suite's fixture text. 0.1.0's C and Kotlin sources are identical to 0.1.1's, which adds
+the launcher icon and changes version numbers only. The rows under *On hardware* ran on a pre-release build whose
 app code differs from this release only in the companion's package id, the watchapp UUID
 and the companion URL (every other app source file compared identical).
 
@@ -15,16 +17,18 @@ and the companion URL (every other app source file compared identical).
 | Claim | How |
 |---|---|
 | `flint` = Pebble 2 Duo, `emery` = Pebble Time 2 | SDK 4.33.1 `pebble_sdk_platform.py` |
-| Builds for both platforms with 0 warnings | SDK flags are `-std=c99 -Wall -Wextra -Werror`. A fresh build of a clean tree compiles **16/16** core objects (8 files x 2 platforms) with **0 compiler warnings**. The one linker warning, `LOAD segment with RWX permissions`, comes from the SDK's linker script: its stock template app raises it on all 7 platforms |
+| Builds for both platforms with 0 compiler warnings | **0.1.1.** A fresh build of a clean tree compiles **16/16** core objects (8 files x 2 platforms) with **0 compiler warnings**. The SDK passes `-Wall -Wextra -Werror` but also `-Wno-error` for several classes (unused variable, unused function, format truncation among them) and exits 0 with those present, so `build.sh` and the emulator suite count warnings themselves. The one linker warning, `LOAD segment with RWX permissions`, comes from the SDK's linker script: its stock template app raises it on all 7 platforms |
 | RAM (from the build report) | flint 29,875 / 65,536 B; emery 29,936 / 131,072 B. Cover and the 24 thumbnail slots are heap, allocated at start-up |
-| Protocol, buttons, browse, cover, thumbnails on both emulators | `tools/emulator_suite.sh` + `tools/fake_companion.py`: **flint 41/41, emery 49/49** |
+| Protocol, buttons, browse, cover, thumbnails on both emulators | **0.1.1.** `tools/emulator_suite.sh` + `tools/fake_companion.py`: **flint 41/41, emery 49/49** |
 | Every screen renders on both | the emulator suite captures 15 states per platform; every frame was inspected. `store-assets/screenshots/` holds 4 of them per platform |
 | Cover pixels (within the emulator suite) | each platform checks its own format, every pixel against the SDK's own drawing of the sent pattern: flint **1-bit 3136/3136** (56 x 56), emery **8-bit 7744/7744** (88 x 88). On emery a chunk carrying a stale cover id is sent mid-transfer; chunks are accepted strictly in order, so accepting it would leave its bytes in the image and fail the pixel check. Clearing the cover restores the text-only layout exactly (both platforms) |
 | Row thumbnails (within the emulator suite) | exact-position search at x = 4, rows found at y 24 / 112 (flint) and 31 / 153 (emery); a row without a cover draws text only; a redrawn row does not re-request its thumbnail |
-| Companion unit tests | **47/47** (JVM): wire contract parsed from `package.json` + `protocol.h`, UTF-8 truncation, chunking and size limits, cover encoder bit order and colours, list registry, blocking-call abandonment, Voice mapper, unknown / malformed media ids, source selection, Voice's chapter-command JSON encoded against a replica of Voice's own serializer |
+| Companion unit tests | **0.1.1.** **47/47** (JVM): wire contract parsed from `package.json` + `protocol.h`, UTF-8 truncation, chunking and size limits, cover encoder bit order and colours, list registry, blocking-call abandonment, Voice mapper, unknown / malformed media ids, source selection, Voice's chapter-command JSON encoded against a replica of Voice's own serializer |
 | The watch suite can fail | a mutation harness, not shipped in this repository, run in the development tree on watch source identical to this release's (all 17 files): **10/10** injected defects caught, each at its intended check. **3 in this app's own build:** a stale-id cover chunk accepted (8-bit art, emery), thumbnail pixels never copied (thumbnails, emery), a skip button sending chapter (emery). **7 in an unreleased Ultrasonic for Pebble build of the same shared core:** among them wrong 1-bit compositing and ignored bitmap stride (1-bit art, flint) |
 | The contract tests can fail | 4/4 mutants caught, each at its intended test, clean 47/47 after restore: the watchapp UUID in `VoiceApp.kt` swapped (`companionAddressesItsOwnWatchappUuid`); `CMD_THUMBS` 18 to 19 (`commandsMatchProtocolH`); the `NP_POS` key renumbered in `package.json` (`messageKeysMatchThePackageJson`); the companion whitelist altered (`companionIsWhitelistedByTheWatchapp`) |
-| Command-injection receiver is debug-only | `aapt2` and `dexdump`: declared 1 / in dex 1 in the debug APK, 0 / 0 in a release build; a positive-control class is present in both |
+| Command-injection receiver is debug-only | **0.1.1.** `aapt2` and `dexdump`: declared 1 / in dex 1 in the debug APK, 0 / 0 in a release build; a positive-control class is present in both |
+| Launcher icon | **0.1.1.** The `.pbw` declares `IMAGE_MENU_ICON` with `menuIcon: true` (25 x 25, black on transparent: an open book). Installed on both emulators, the launcher draws it on the app's row, unselected and highlighted |
+| The companion updates in place | **0.1.1.** The debug APK is signed with the same certificate as 0.1.0's (SHA-256 `259c47aaad98b6aa814763bf31e7f0835ef69c825b69eb3c1e1d3d2125b4a127`), so it installs over it |
 
 ### On hardware (Pebble Time 2 `emery`, Core Devices app 1.12.0.1, watch fw 4.36.2)
 

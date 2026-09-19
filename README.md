@@ -90,7 +90,7 @@ thumbnail transfer stalls the watch keeps drawing.
 1. `bash build.sh` builds both artifacts into `dist/`. Requires the Pebble SDK 4.33.1
    (`pebble-tool` + `arm-none-eabi-gcc`) on `PATH`, an Android SDK with platform 36 +
    build-tools 36, and a Java toolchain (17 to compile, 21 to run tests).
-2. Install the APK on your Android phone: `adb install -r dist/voice-for-pebble-0.1.0-debug.apk`.
+2. Install the APK on your Android phone: `adb install -r dist/voice-for-pebble-0.1.1-debug.apk`.
 3. Open the `.pbw` with the Core Devices Pebble app (over adb: push to `/sdcard/Download`,
    media-scan, then `am start -a android.intent.action.VIEW` its `content://` URI with
    `-n coredevices.coreapp/.MainActivity`; the phone must be unlocked).
