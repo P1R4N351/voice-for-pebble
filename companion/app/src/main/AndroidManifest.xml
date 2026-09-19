@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Voice is de.ph1b.audiobook; Audible is com.audible.application. Android 11+ requires
+         a package to declare which other packages it can see; this declaration is the whole
+         "queries" list — no other packages, no wildcards. -->
+    <queries>
+        <package android:name="de.ph1b.audiobook" />
+        <package android:name="com.audible.application" />
+        <intent>
+            <action android:name="android.media.browse.MediaBrowserService" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".VoiceApp"
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:theme="@android:style/Theme.DeviceDefault.DayNight">
+
+        <activity
+            android:name=".StatusActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Bound by the Core Devices Pebble app. Only holders of RECEIVE_DATA_FROM_WATCH
+             may bind; the base service additionally rejects callers other than the selected
+             companion. -->
+        <service
+            android:name=".MediaPebbleService"
+            android:exported="true"
+            android:permission="io.rebble.pebblekit2.permission.RECEIVE_DATA_FROM_WATCH">
+            <intent-filter>
+                <action android:name="io.rebble.pebblekit2.RECEIVE_DATA_FROM_WATCH" />
+            </intent-filter>
+        </service>
+
+        <!-- Optional. When the user grants notification access here, MediaSessionManager will
+             list Audible's playback session to this app and full control becomes possible.
+             The listener reads no notifications. -->
+        <service
+            android:name=".MediaAccessListener"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

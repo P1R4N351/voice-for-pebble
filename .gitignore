@@ -1,0 +1,10 @@
+dist/*.pbw
+dist/*.apk
+watchapp/build/
+watchapp/.waf-tools/
+companion/.gradle/
+companion/app/build/
+.gradle/
+build/
+*.iml
+.idea/

@@ -1,0 +1,72 @@
+{
+  "name": "voice-pebble",
+  "author": "PiSCES",
+  "version": "0.1.0",
+  "private": true,
+  "keywords": [
+    "pebble-app"
+  ],
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Voice",
+    "uuid": "b6792770-4012-42e5-9824-56a63ba5b3fe",
+    "sdkVersion": "3",
+    "targetPlatforms": [
+      "flint",
+      "emery"
+    ],
+    "enableMultiJS": false,
+    "projectType": "native",
+    "watchapp": {
+      "watchface": false,
+      "hiddenApp": false,
+      "onlyShownOnCommunication": false
+    },
+    "capabilities": [],
+    "messageKeys": {
+      "CMD": 1,
+      "ARG": 2,
+      "LIST_ID": 3,
+      "REQ": 4,
+      "NP_TITLE": 10,
+      "NP_ARTIST": 11,
+      "NP_ALBUM": 12,
+      "NP_STATE": 13,
+      "NP_POS": 14,
+      "NP_DUR": 15,
+      "NP_FLAGS": 16,
+      "STATUS": 17,
+      "SOURCE": 18,
+      "LIST_TITLE": 20,
+      "LIST_COUNT": 21,
+      "ITEM_INDEX": 22,
+      "ITEM_LABEL": 23,
+      "ITEM_SUB": 24,
+      "ITEM_FLAGS": 25,
+      "ART_ID": 30,
+      "ART_W": 31,
+      "ART_H": 32,
+      "ART_FMT": 33,
+      "ART_OFFSET": 34,
+      "ART_DATA": 35,
+      "ART_TOTAL": 36,
+      "THUMB_LIST": 40,
+      "THUMB_INDEX": 41,
+      "THUMB_W": 42,
+      "THUMB_H": 43
+    },
+    "resources": {
+      "media": []
+    },
+    "companionApp": {
+      "android": {
+        "url": "https://github.com/P1R4N351/voice-for-pebble",
+        "apps": [
+          {
+            "package": "io.github.p1r4n351.voice.pebble"
+          }
+        ]
+      }
+    }
+  }
+}

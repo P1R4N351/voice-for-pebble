@@ -1,0 +1,25 @@
+Voice for Pebble
+Copyright (c) 2026 PiSCES.
+
+This product includes software developed as part of PiSCES.
+
+This project interoperates with:
+
+  Voice (de.ph1b.audiobook)
+    https://github.com/PaulWoitaschek/Voice
+    Open-source audiobook player for Android.
+    GPL-3.0.
+
+  Audible (com.audible.application)
+    Controlled only through Android's public media-session and media-button
+    interfaces.
+
+  PebbleKit Android 2 (io.rebble.pebblekit2)
+    https://github.com/pebble-dev/PebbleKitAndroid2
+    Apache-2.0.
+
+  PebbleOS
+    https://github.com/coredevices/PebbleOS
+    Apache-2.0.
+
+Neither Voice, Audible, nor the Pebble project endorses this work.
