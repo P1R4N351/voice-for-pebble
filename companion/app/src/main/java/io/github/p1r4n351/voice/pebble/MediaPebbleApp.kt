@@ -18,4 +18,7 @@ abstract class MediaPebbleApp : Application() {
   val backend: PlayerBackend by lazy { createBackend() }
 
   val processor: CommandProcessor by lazy { CommandProcessor(this, backend, watchappUuid) }
+
+  /** The loopback bridge's view of the same backend the watch uses. */
+  val bridgeHost: MediaBridgeHost by lazy { VoiceBridgeHost(backend) }
 }

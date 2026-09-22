@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.Switch
 import android.widget.TextView
 import io.rebble.pebblekit2.client.DefaultPebbleAndroidAppPicker
 import kotlinx.coroutines.MainScope
@@ -17,6 +18,7 @@ import kotlinx.coroutines.launch
 class StatusActivity : Activity() {
   private val scope = MainScope()
   private lateinit var report: TextView
+  private lateinit var bridgeState: TextView
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
@@ -31,6 +33,23 @@ class StatusActivity : Activity() {
       setPadding(pad, pad * 3, pad, pad)
       addView(report)
       addView(test)
+      // The glasses bridge. Off by default and left off until asked: while it
+      // is on, any app on this phone can read what is playing and drive
+      // transport over loopback.
+      addView(Switch(this@StatusActivity).apply {
+        text = "Share now-playing with glasses apps (127.0.0.1:${MediaBridgeLogic.PORT})"
+        isChecked = MediaBridgeController.isEnabled(this@StatusActivity)
+        setOnCheckedChangeListener { _, checked ->
+          val app = application as MediaPebbleApp
+          MediaBridgeController.setEnabled(applicationContext, checked, app.bridgeHost)
+          bridgeState.text = MediaBridgeController.statusLine(this@StatusActivity)
+        }
+      })
+      bridgeState = TextView(this@StatusActivity).apply {
+        textSize = 13f
+        text = MediaBridgeController.statusLine(this@StatusActivity)
+      }
+      addView(bridgeState)
       (application as MediaPebbleApp).settingsShortcut()?.let { (label, intent) ->
         addView(Button(this@StatusActivity).apply {
           text = label

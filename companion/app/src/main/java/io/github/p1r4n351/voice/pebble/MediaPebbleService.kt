@@ -14,6 +14,10 @@ class MediaPebbleService : BasePebbleListenerService() {
   private val app by lazy { application as MediaPebbleApp }
 
   override fun onAppOpened(watchappUUID: UUID, watch: WatchIdentifier) {
+    /* The glasses bridge rides along with the watch session: this app's
+     * process is reliably alive while the watchapp is open. A no-op when the
+     * switch is off. */
+    MediaBridgeController.start(applicationContext, (application as MediaPebbleApp).bridgeHost)
     if (watchappUUID != app.watchappUuid) return
     Log.i(TAG, "watchapp opened on ${watch.value}")
   }

@@ -12,8 +12,8 @@ android {
     applicationId = "io.github.p1r4n351.voice.pebble"
     minSdk = 31
     targetSdk = 36
-    versionCode = 2
-    versionName = "0.1.1"
+    versionCode = 3
+    versionName = "0.2.0"
   }
 
   compileOptions {
@@ -48,7 +48,9 @@ tasks.withType<Test>().configureEach {
 
 dependencies {
   implementation(libs.pebblekit2.client)
+  implementation(libs.nanohttpd)
   implementation(libs.kotlinx.coroutines.android)
   testImplementation(libs.junit)
+  testImplementation(libs.json)
   testImplementation(libs.kotlinx.serialization.json)
 }

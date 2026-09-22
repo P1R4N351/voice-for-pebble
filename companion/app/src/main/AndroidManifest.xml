@@ -4,6 +4,10 @@
     <!-- Voice is de.ph1b.audiobook; Audible is com.audible.application. Android 11+ requires
          a package to declare which other packages it can see; this declaration is the whole
          "queries" list — no other packages, no wildcards. -->
+    <!-- Required to open the loopback server socket the Even Hub glasses apps
+         read. Nothing is sent off the phone: the socket binds 127.0.0.1. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <queries>
         <package android:name="de.ph1b.audiobook" />
         <package android:name="com.audible.application" />
