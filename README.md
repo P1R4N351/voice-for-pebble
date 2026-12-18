@@ -112,6 +112,14 @@ with your own key and use `assembleRelease`.
 | `store-assets/marketing/` | store icons (80 x 80, 144 x 144) and banners (720 x 320, 1400 x 1400) |
 | `BUILD-NOTES.md` | what was verified, how, and what was not — read this before trusting a claim |
 
+## Support
+
+If this work is useful to you, donations are gratefully accepted.
+They are voluntary, unlock nothing, and go to this repository's maintainers (PiSCES).
+
+- Bitcoin: `bc1q4a3lqcg87rvw7vxulausdqhhuwkwwa6w6v4mxx`
+- VitaDB profile: [PiSCES](https://www.rinnegatamante.eu/vitadb/#/user/PiSCES)
+
 ## Licence
 
 Copyright (c) 2026 PiSCES.
