@@ -126,8 +126,11 @@ They are voluntary, unlock nothing, and go to this repository's maintainers (PiS
 
 Copyright (c) 2026 PiSCES.
 
-Source code is licensed under the Mozilla Public License 2.0. See `LICENSE`.
-Documentation is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Code: [PolyForm Noncommercial 1.0.0](LICENSE). Documentation: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+You may use, change and share this for any noncommercial purpose. You may not sell it or use it commercially.
+The libraries in the Android companion keep their own licences; see `NOTICE`.
+
+Versions published before 2026-12-26 (up to 0.2.0) were released under the Mozilla Public License 2.0 (code) and CC BY 4.0 (documentation), and copies of them keep that licence.
 
 ## Glasses apps (Even Hub)
 

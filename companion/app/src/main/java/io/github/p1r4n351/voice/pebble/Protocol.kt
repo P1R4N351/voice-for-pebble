@@ -1,5 +1,5 @@
 // Copyright (c) 2026 PiSCES.
-// SPDX-License-Identifier: MPL-2.0
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.p1r4n351.voice.pebble
 
 import io.rebble.pebblekit2.common.model.PebbleDictionary
